@@ -27,9 +27,10 @@ reg add HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences /v DisableTNEF /
 
 ## Hinweise
 
-- Die EXE ist nicht digital signiert. Windows SmartScreen und Browser können beim Download und Start
-  warnen. Jede Release-Datei wird von GitHub Actions aus diesem Quellcode gebaut; die SHA-256-Prüfsumme
-  steht im jeweiligen Release.
+- Die EXE ist digital signiert (Authenticode über Azure Artifact Signing, mit Zeitstempel). Weil das
+  Programm neu ist, können Windows SmartScreen und Browser anfangs trotzdem warnen. Jede Release-Datei
+  wird von GitHub Actions aus diesem Quellcode gebaut und dort signiert; die SHA-256-Prüfsumme steht im
+  jeweiligen Release.
 - Voraussetzung: Windows 10 oder 11 mit .NET Framework 4.8 (bei Windows 10/11 vorhanden).
 - Das neue Outlook für Windows wird nicht unterstützt.
 
@@ -40,13 +41,13 @@ dotnet build src/WinmailFix/WinmailFix.csproj -c Release
 ```
 
 Ergebnis: `src/WinmailFix/bin/Release/net48/Outlook-winmail-Fix.exe`. Ein Tag `v*` erzeugt über
-GitHub Actions ein Release mit EXE und Prüfsumme.
+GitHub Actions ein Release mit signierter EXE und Prüfsumme.
 
 ## English
 
 Small Windows tool that sets `DisableTNEF=1` for classic Outlook (Microsoft 365, 2016–2024) so recipients
 get normal attachments instead of `winmail.dat`. It writes only that one per-user registry value,
-needs no admin rights and can remove the value again. Unsigned; built from this source by GitHub Actions.
+needs no admin rights and can remove the value again. Built from this source and Authenticode-signed by GitHub Actions.
 
 ## Lizenz und Haftung
 
