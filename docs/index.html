@@ -3,70 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>winmail.dat in Outlook abstellen · kostenloses Programm</title>
+<title>winmail.dat in Outlook abstellen – kostenloses Programm</title>
 <meta name="description" content="Kommen Ihre PDF-Anhänge als winmail.dat an? Kleines kostenloses Programm, das die Einstellung im klassischen Outlook abschaltet. Ohne Installation, ohne Adminrechte.">
 <meta property="og:title" content="winmail.dat in Outlook abstellen">
 <meta property="og:description" content="Kostenloses Programm: Outlook verschickt Anhänge wieder als normale Dateien statt als winmail.dat.">
 <meta property="og:image" content="https://suetti.github.io/outlook-winmail-fix/img/og.jpg">
 <meta property="og:url" content="https://suetti.github.io/outlook-winmail-fix/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--gold:#FFBF36;--gold-d:#a9760a;--gold-l:#fff3d6;--ink:#16181d;--ink-2:#3a3d44;--muted:#6b7280;--line:#eceef2;
-  --gruen:#15803d;--gruen-bg:#f0fdf4;--blau:#1d4ed8;--blau-bg:#eff6ff;--blau-bd:#bfdbfe}
-*{box-sizing:border-box}img{max-width:100%}
-body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;margin:0;
-  background:#eef1f7;min-height:100vh;position:relative}
-body::before{content:"";position:fixed;inset:-20% -10% -10% -10%;z-index:-1;
-  background:radial-gradient(60% 50% at 18% 12%,rgba(255,191,54,.22),transparent 60%),
-    radial-gradient(55% 45% at 85% 18%,rgba(110,168,254,.16),transparent 60%),
-    radial-gradient(50% 50% at 60% 95%,rgba(126,231,197,.16),transparent 60%),
-    linear-gradient(160deg,#eef1f7 0%,#f4f1ea 55%,#eaf0f5 100%);
-  animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{0%{transform:translate3d(-1.5%,-1%,0) scale(1.04)}100%{transform:translate3d(2%,1.5%,0) scale(1.1)}}
-.wrap{max-width:860px;margin:28px auto 56px;background:#fff;border-radius:22px;
-  box-shadow:0 24px 70px -20px rgba(20,30,55,.35),0 4px 14px rgba(20,30,55,.08)}
-.brand{display:flex;align-items:center;padding:16px 32px;border-bottom:1px solid var(--line)}
-.brand img{height:46px;width:auto}.brand span{margin-left:auto;color:var(--muted);font-size:13px}
-.hero{padding:40px 32px 34px;text-align:center;border-bottom:1px solid var(--line)}
-.hero h1{font-size:32px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
-.hero p.lead{font-size:17px;color:var(--ink-2);max-width:600px;margin:0 auto 26px}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-hyperlegible-next.woff2) format("woff2");
+  font-weight:200 800;font-display:swap}
+:root{
+  --ink:#1c2433;      /* Text, Überschriften */
+  --ink-2:#465063;    /* Fließtext */
+  --muted:#6a7385;    /* Nebeninfos */
+  --line:#e4e7ec;     /* Trennlinien */
+  --wash:#f5f6f8;     /* ruhige Flächen */
+  --gold:#ffbf36;     /* Markenfarbe, Knopf */
+  --gold-text:#8a5f00;/* Gold als lesbare Textfarbe */
+  --gold-soft:#fff6e0;
+  --green:#1f7a45;--green-soft:#eaf6ef;
+  --red:#c4321f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink-2);font:17px/1.6 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{color:var(--ink);font-weight:800;margin:0}
+p{margin:0 0 12px}
+.page{max-width:1080px;margin:0 auto;padding:0 32px}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.top img{height:44px;width:auto}
+.top a.src{font-size:15px;color:var(--muted)}
+.top a.src:hover{color:var(--ink)}
+
+/* Einstieg */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:44px 0 72px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;margin-bottom:20px;max-width:12ch}
+.hero .lead{font-size:19px;max-width:34em;margin-bottom:30px}
 .dl{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--ink);text-decoration:none;
-  font-weight:700;font-size:18px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(169,118,10,.7);
-  transition:transform .15s,box-shadow .15s,background .15s}
-.dl:hover{background:#f5b01e;transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(169,118,10,.75)}
-.dl svg{width:22px;height:22px}
-.meta{margin-top:12px;color:var(--muted);font-size:13px}
-.started{display:none;margin:18px auto 0;max-width:520px;background:var(--gruen-bg);border:1px solid #bbf7d0;color:#166534;
-  border-radius:12px;padding:10px 14px;font-size:14px}
+  font-weight:800;font-size:19px;padding:17px 28px 17px 24px;border-radius:12px;
+  box-shadow:inset 0 -3px 0 rgba(138,95,0,.28);transition:background .15s}
+.dl:hover{background:#f7b324}
+.dl:active{box-shadow:inset 0 2px 0 rgba(138,95,0,.28)}
+.dl svg{width:24px;height:24px;flex:none}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:6px;font-size:15.5px}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:translateY(-2px)}
+.started{display:none;margin-top:20px;max-width:30em;background:var(--green-soft);color:#17573a;border-radius:10px;padding:12px 16px;font-size:15.5px}
 .started.on{display:block}
-.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.trust div{background:#f7f7f9;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink-2)}
-.trust b{color:var(--gruen)}
-main{padding:10px 32px 8px}
-.step{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:28px 0;border-bottom:1px solid var(--line)}
-.step:last-child{border-bottom:0}
-.num{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800;font-size:19px}
-.step h2{font-size:20px;margin:6px 0 6px}
-.step p{margin:0 0 10px;color:var(--ink-2)}
-.calm{background:var(--blau-bg);border:1px solid var(--blau-bd);border-radius:12px;padding:12px 16px;font-size:14.5px;color:#1e3a8a;margin:12px 0}
-.k{display:inline-block;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:0 7px;font-weight:600;font-size:.94em;white-space:nowrap}
-/* Schematische Windows-Dialoge (nachgebaut, keine echten Screenshots) */
-.mock-label{font-size:12px;color:var(--muted);margin:14px 0 6px}
-.ss{background:#1f5fa8;color:#fff;border-radius:6px;padding:22px 24px 18px;max-width:520px;font-family:"Segoe UI",sans-serif;
-  box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
-.ss h3{font-weight:300;font-size:24px;margin:0 0 12px;line-height:1.2}
+
+/* Beispielmail beim Empfänger */
+.mail{border:1px solid var(--line);border-radius:16px;background:#fff;
+  box-shadow:0 1px 0 var(--line),0 30px 60px -36px rgba(28,36,51,.35);overflow:hidden}
+.mail-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--wash)}
+.mail-bar span{font-size:14px;color:var(--muted)}
+.switch{display:inline-flex;background:#e9ecf0;border-radius:9px;padding:3px}
+.switch button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:5px 14px;border-radius:7px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(28,36,51,.15)}
+.mail-head{padding:18px 22px 4px;font-size:15px}
+.mail-head div{display:grid;grid-template-columns:64px 1fr;color:var(--ink-2)}
+.mail-head dt{color:var(--muted)}
+.mail-head dl{margin:0;display:grid;gap:2px}
+.mail-head dl div dd{margin:0}
+.mail-subject{font-size:20px;font-weight:800;color:var(--ink);margin:12px 0 0}
+.mail-body{padding:14px 22px 8px}
+.mail-body i{display:block;height:9px;border-radius:5px;background:#eceef2;margin:9px 0}
+.att-wrap{padding:10px 22px 24px;position:relative;min-height:96px}
+.att{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:330px;
+  position:absolute;left:22px;right:22px;top:10px;transition:opacity .45s ease,transform .45s ease}
+.att .ic{width:38px;height:46px;border-radius:5px;position:relative;flex:none;display:grid;place-items:end center;
+  font-size:10px;font-weight:800;color:#fff;padding-bottom:6px;letter-spacing:.02em}
+.att .ic::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 11px 11px 0;border-color:transparent #fff transparent transparent}
+.att b{display:block;color:var(--ink);font-size:16px}
+.att small{color:var(--muted);font-size:13.5px}
+.att.bad .ic{background:#9aa1ad}
+.att.bad{background:#fbfbfc}
+.att.good .ic{background:var(--red)}
+.mail[data-state="vorher"] .att.good,.mail[data-state="nachher"] .att.bad{opacity:0;transform:translateY(8px) scale(.98);pointer-events:none}
+.mail-note{font-size:14.5px;color:var(--muted);margin:14px 4px 0}
+
+/* Schritte */
+.steps-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:56px}
+.steps-head h2{font-size:32px;letter-spacing:-.015em}
+.steps-head p{margin:0;color:var(--muted);font-size:15.5px}
+ol.steps{list-style:none;margin:28px 0 0;padding:0}
+.step{display:grid;grid-template-columns:88px minmax(0,1fr);gap:28px;padding:30px 0 38px;position:relative}
+.step + .step{border-top:1px solid var(--line)}
+.n{font-size:64px;line-height:.9;font-weight:800;color:var(--ink);letter-spacing:-.04em;position:relative;padding-bottom:12px;align-self:start}
+.n::after{content:"";position:absolute;left:2px;bottom:0;width:38px;height:6px;border-radius:3px;background:var(--gold)}
+.step h3{font-size:25px;letter-spacing:-.01em;margin:4px 0 10px}
+.step-body{max-width:640px}
+.k{display:inline-block;background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-weight:600;color:var(--ink);white-space:nowrap}
+.hint{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin:16px 0;color:#4d3b10}
+.hint b{color:var(--ink)}
+.small{font-size:15px;color:var(--muted)}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--gold-text)}
+summary:hover{color:var(--ink)}
+
+/* Nachgebaute Windows-Dialoge (vereinfacht) */
+.mock-label{font-size:14px;color:var(--muted);margin:18px 0 8px}
+.ss{background:#1f5fa8;color:#fff;border-radius:4px;padding:22px 24px 18px;max-width:540px;font-family:"Segoe UI",system-ui,sans-serif}
+.ss h4{font-weight:300;font-size:24px;margin:0 0 12px;line-height:1.2}
 .ss p{color:#e8f0fb;font-size:13.5px;margin:0 0 10px}
 .ss .link{text-decoration:underline;font-size:13.5px;position:relative}
 .ss .rows{font-size:13px;color:#e8f0fb;margin:10px 0}
 .ss .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:30px}
 .ss .btn{border:2px solid #fff;padding:5px 18px;font-size:13.5px;position:relative}
 .hl{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
-.tag{position:absolute;top:-30px;right:-6px;background:var(--gold);color:var(--ink);font-weight:700;font-size:12px;
-  border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag{position:absolute;top:-30px;right:-6px;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;
+  border-radius:999px;padding:2px 9px;white-space:nowrap;font-family:"Atkinson Hyperlegible Next",sans-serif}
 .tag.r{top:50%;right:auto;left:calc(100% + 10px);transform:translateY(-50%)}
-.edge{background:#fff;border:1px solid #d9dce3;border-radius:10px;max-width:420px;box-shadow:0 10px 26px -14px rgba(0,0,0,.35);
-  font-family:"Segoe UI",sans-serif;font-size:13.5px;overflow:visible}
+.edge{background:#fff;border:1px solid #d9dce3;border-radius:8px;max-width:430px;font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;color:#222}
 .edge .hd{padding:10px 14px;border-bottom:1px solid #eee;font-weight:600}
 .edge .it{padding:12px 14px;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start}
 .edge .ico{width:26px;height:26px;border-radius:5px;background:#e8ebf1;display:grid;place-items:center;font-size:13px}
@@ -74,134 +130,217 @@ main{padding:10px 32px 8px}
 .edge .dots{position:relative;font-weight:700;padding:0 6px;letter-spacing:1px}
 .edge .menu{margin:0 14px 12px auto;width:190px;border:1px solid #e3e5ea;border-radius:8px;padding:4px 0;font-size:13px;position:relative}
 .edge .menu div{padding:5px 12px}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 4px}
 .shots figure{margin:0}
-.shots img{border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(20,30,55,.45);display:block}
-.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
-details{margin-top:6px}
-summary{cursor:pointer;color:var(--gold-d);font-weight:600;font-size:14.5px}
-.help{margin:6px 32px 30px;background:var(--gold-l);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
-.help .ph{font-size:26px}
-.help p{margin:0;color:var(--ink-2);font-size:15px}
-.help a{color:var(--ink);font-weight:700}
-footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 20px 24px}
-footer a,.step p a{color:inherit}
-@media (max-width:640px){
-  .wrap{margin:0;border-radius:0}.brand{padding:12px 18px}.brand img{height:38px}
-  .hero{padding:28px 18px}.hero h1{font-size:25px}main{padding:0 18px}
-  .step{grid-template-columns:34px 1fr;gap:12px}.num{width:34px;height:34px;font-size:16px}
-  .shots{grid-template-columns:1fr}.help{margin:6px 18px 24px}.ss h3{font-size:20px}
+.shots img{border-radius:8px;border:1px solid var(--line)}
+.shots figcaption{font-size:14.5px;color:var(--muted);margin-top:8px;display:flex;gap:8px;align-items:center}
+.shots figcaption::before{content:"";width:10px;height:10px;border-radius:50%;flex:none}
+.shots figure:first-child figcaption::before{background:#e0861a}
+.shots figure:last-child figcaption::before{background:var(--green)}
+
+/* Technik */
+.tech{background:var(--wash);border-radius:20px;padding:40px 44px;margin:40px 0 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.tech .k{overflow-wrap:anywhere}
+.tech h2{font-size:24px;letter-spacing:-.01em}
+.tech p{font-size:16px}
+.code{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 16px;margin:16px 0}
+.code code{font:14px/1.5 ui-monospace,Consolas,monospace;color:var(--ink);overflow-x:auto;white-space:nowrap;flex:1;padding:4px 0}
+.copy{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;flex:none}
+.copy:hover{background:var(--wash)}
+
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;
+  color:var(--muted);font-size:14.5px;padding:36px 0 44px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding:24px 0 56px}
+  .hero h1{max-width:none}
+  .tech{grid-template-columns:minmax(0,1fr);gap:12px;padding:30px 26px}
 }
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .page{padding:0 18px}
+  .top img{height:36px}
+  .hero .lead{font-size:17.5px}
+  .dl{width:100%;justify-content:center}
+  .steps-head{display:block}.steps-head p{margin-top:6px}
+  .step{grid-template-columns:minmax(0,1fr);gap:4px}
+  .k{white-space:normal}
+  .ss{padding:18px 16px 16px}.ss .btns{flex-wrap:wrap;justify-content:flex-start}
+  .edge .menu{margin-left:14px}
+  .n{font-size:46px}
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .ss h4{font-size:20px}
+  .tag.r{display:none}
+}
+@media (prefers-reduced-motion:reduce){.att{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand"><img src="img/logo.png" alt="sütti.it"><span>Outlook-Hilfe · kostenlos</span></div>
+<div class="page">
+  <header class="top">
+    <img src="img/logo.png" alt="sütti.it">
+    <a class="src" href="https://github.com/suetti/outlook-winmail-fix">Quellcode auf GitHub</a>
+  </header>
 
   <section class="hero">
-    <h1>winmail.dat in Outlook abstellen</h1>
-    <p class="lead">Kommen Ihre PDF-Anhänge bei manchen Empfängern nur als „winmail.dat“ an? Dieses kleine Programm
-      ändert dafür eine Outlook-Einstellung. Nach einem Neustart von Outlook gehen Anhänge wieder als normale Dateien raus.</p>
-    <a class="dl" id="dl" href="https://github.com/suetti/outlook-winmail-fix/releases/latest/download/Outlook-winmail-Fix.exe">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      Programm herunterladen
-    </a>
-    <div class="meta">Outlook-winmail-Fix.exe · 350 KB · Windows 10 und 11 · klassisches Outlook (Microsoft 365, 2016 bis 2024)</div>
-    <div class="started" id="started">Sobald der Browser die Datei heruntergeladen hat, finden Sie sie oben rechts unter „Downloads“
-      oder im Ordner <b>Downloads</b>. Weiter geht es mit Schritt 2. Erscheint keine Datei, klicken Sie den Knopf bitte noch einmal.</div>
-    <div class="trust">
-      <div><b>✓</b> keine Installation</div>
-      <div><b>✓</b> keine Administratorrechte nötig</div>
-      <div><b>✓</b> jederzeit wieder zu entfernen</div>
-      <div><b>✓</b> <a href="https://github.com/suetti/outlook-winmail-fix" style="color:inherit">offener Quellcode</a></div>
+    <div>
+      <h1>PDF-Anhang kommt als winmail.dat an?</h1>
+      <p class="lead">Dann verpackt Ihr Outlook die Mail in ein eigenes Format, das viele Empfänger nicht öffnen können.
+        Dieses kleine Programm schaltet das ab. Nach einem Neustart von Outlook gehen Anhänge wieder als normale Dateien raus.</p>
+      <a class="dl" id="dl" href="https://github.com/suetti/outlook-winmail-fix/releases/latest/download/Outlook-winmail-Fix.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Programm herunterladen
+      </a>
+      <div class="started" id="started" role="status">Die Datei liegt gleich in Ihrem Ordner <b>Downloads</b>.
+        Weiter geht es unten mit Schritt 2. Erscheint keine Datei, klicken Sie den Knopf bitte noch einmal.</div>
+      <ul class="facts">
+        <li>Für Windows 10 und 11 mit klassischem Outlook (Microsoft 365, 2016 bis 2024)</li>
+        <li>Keine Installation, keine Administratorrechte, rund 350 KB</li>
+        <li>Jederzeit wieder rückgängig zu machen</li>
+      </ul>
+    </div>
+
+    <figure style="margin:0">
+      <div class="mail" id="mail" data-state="vorher">
+        <div class="mail-bar">
+          <span>Beim Empfänger</span>
+          <div class="switch" role="group" aria-label="Ansicht wählen">
+            <button type="button" data-s="vorher" aria-pressed="true">Vorher</button>
+            <button type="button" data-s="nachher" aria-pressed="false">Nachher</button>
+          </div>
+        </div>
+        <div class="mail-head">
+          <dl>
+            <div><dt>Von</dt><dd>Ihnen</dd></div>
+            <div><dt>An</dt><dd>Empfänger</dd></div>
+          </dl>
+          <p class="mail-subject">Unterlagen wie besprochen</p>
+        </div>
+        <div class="mail-body" aria-hidden="true"><i style="width:92%"></i><i style="width:78%"></i><i style="width:56%"></i></div>
+        <div class="att-wrap">
+          <div class="att bad"><span class="ic">DAT</span><span><b>winmail.dat</b><small>lässt sich nicht öffnen</small></span></div>
+          <div class="att good"><span class="ic">PDF</span><span><b>Unterlagen.pdf</b><small>öffnet sich wie gewohnt</small></span></div>
+        </div>
+      </div>
+      <figcaption class="mail-note">Nicht jeder Empfänger ist betroffen. Meist trifft es Empfänger, die kein Outlook nutzen.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="so-gehts">
+    <div class="steps-head">
+      <h2 id="so-gehts">So geht’s</h2>
+      <p>Dauert etwa zwei Minuten.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="n" aria-hidden="true">1</div>
+        <div class="step-body">
+          <h3>Herunterladen</h3>
+          <p>Klicken Sie oben auf <span class="k">Programm herunterladen</span>.</p>
+          <details>
+            <summary>Der Browser meldet „wird nicht häufig heruntergeladen“?</summary>
+            <p style="margin-top:12px">Der Browser kennt das Programm noch nicht, weil es neu ist und bisher selten heruntergeladen wurde.
+              In Microsoft Edge zeigen Sie mit der Maus auf den Eintrag, klicken auf <span class="k">…</span>, dann auf
+              <span class="k">Beibehalten</span>. Fragt Edge noch einmal nach, klicken Sie auf <span class="k">Mehr anzeigen</span>
+              und dann auf <span class="k">Trotzdem beibehalten</span>.</p>
+            <div class="mock-label">So ähnlich sieht das in Edge aus (vereinfachte Darstellung):</div>
+            <div class="edge">
+              <div class="hd">Downloads</div>
+              <div class="it"><div class="ico">⚠</div>
+                <div>Outlook-winmail-Fix.exe<div class="warn">wird nicht häufig heruntergeladen. Stellen Sie sicher, dass Sie der Datei vertrauen, bevor Sie sie öffnen.</div></div>
+                <div class="dots hl">…<span class="tag">1</span></div></div>
+              <div class="menu"><div>Löschen</div><div class="hl" style="position:relative">Beibehalten<span class="tag">2</span></div><div>Diese Datei als sicher melden</div></div>
+            </div>
+          </details>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="n" aria-hidden="true">2</div>
+        <div class="step-body">
+          <h3>Öffnen</h3>
+          <p>Öffnen Sie die heruntergeladene Datei mit einem Doppelklick. Windows zeigt dabei möglicherweise einen blauen Hinweis.
+            Das ist bei neuen Programmen normal:</p>
+          <div class="mock-label">So sieht der Hinweis aus (vereinfachte Darstellung):</div>
+          <div class="ss">
+            <h4>Der Computer wurde durch Windows geschützt</h4>
+            <p>Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App verhindert. Die Ausführung dieser App stellt
+              ein potenzielles Risiko für den PC dar.</p>
+            <span class="link hl">Weitere Informationen<span class="tag r">1</span></span>
+            <div class="rows">App: Outlook-winmail-Fix.exe<br>Herausgeber: Unbekannter Herausgeber</div>
+            <div class="btns"><span class="btn hl">Trotzdem ausführen<span class="tag">2</span></span><span class="btn">Nicht ausführen</span></div>
+          </div>
+          <div class="hint">Klicken Sie auf <b>Weitere Informationen</b> und danach auf <b>Trotzdem ausführen</b>.
+            Der Knopf „Trotzdem ausführen“ erscheint erst nach dem ersten Klick.</div>
+          <p class="small">Warum warnt Windows? Das Programm ist neu und nicht digital signiert, deshalb kennt
+            Windows es noch nicht. Es setzt nur die Outlook-Einstellung gegen winmail.dat in Ihrem Benutzerkonto und startet Outlook
+            auf Wunsch neu. Fehlt bei Ihnen der Knopf „Trotzdem ausführen“, lässt Ihr PC das nicht zu. Wenden Sie sich dann bitte an Ihre IT-Betreuung.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="n" aria-hidden="true">3</div>
+        <div class="step-body">
+          <h3>Abschalten und Outlook neu starten</h3>
+          <p>Klicken Sie im Programm auf <span class="k">winmail.dat jetzt abschalten</span>. Ist Outlook geöffnet, speichern Sie
+            offene Mails und klicken danach auf <span class="k">Outlook jetzt neu starten</span>.</p>
+          <div class="shots">
+            <figure><img src="img/tool-vorher.png" alt="Programmfenster vor der Änderung mit gelbem Hinweis" width="556" height="492" loading="lazy"><figcaption>Vorher: gelber Hinweis</figcaption></figure>
+            <figure><img src="img/tool-nachher.png" alt="Programmfenster nach der Änderung mit grüner Meldung „Eingestellt“" width="556" height="492" loading="lazy"><figcaption>Nachher: grün, eingestellt</figcaption></figure>
+          </div>
+          <div class="hint">Zum Schluss: Schicken Sie zur Kontrolle eine Mail mit PDF-Anhang an einen Empfänger, bei dem bisher
+            winmail.dat ankam.</div>
+          <p class="small">Mit „Einstellung wieder entfernen“ im Programm machen Sie die Änderung jederzeit rückgängig.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="tech" aria-labelledby="technik">
+    <h2 id="technik">Was genau passiert</h2>
+    <div>
+      <p>Das Programm setzt in der Registry Ihres Windows-Benutzers den Wert <span class="k">DisableTNEF = 1</span> unter
+        <span class="k" style="white-space:normal">HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences</span>. Sonst ändert es nichts:
+        keine Dateien, keine Profile, keine Kontakte, keine Netzwerkverbindung. Für IT-Betreuer geht dasselbe auch ohne Programm:</p>
+      <div class="code"><code id="cmd">reg add HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences /v DisableTNEF /t REG_DWORD /d 1 /f</code>
+        <button type="button" class="copy" id="copy">Kopieren</button></div>
+      <p class="small">Das Programm wird aus dem <a href="https://github.com/suetti/outlook-winmail-fix">offenen Quellcode</a>
+        automatisch gebaut, die Prüfsumme steht im jeweiligen <a href="https://github.com/suetti/outlook-winmail-fix/releases/latest">Release</a>.
+        Das neue Outlook für Windows wird nicht unterstützt.</p>
     </div>
   </section>
 
-  <main>
-    <div class="step">
-      <div class="num">1</div>
-      <div>
-        <h2>Herunterladen</h2>
-        <p>Klicken Sie oben auf <span class="k">Programm herunterladen</span>.</p>
-        <details>
-          <summary>Der Browser meldet „wird nicht häufig heruntergeladen“?</summary>
-          <p style="margin-top:10px">Der Browser kennt das Programm noch nicht, weil es neu ist und bisher selten heruntergeladen wurde.
-            In Microsoft Edge zeigen Sie mit der Maus auf den Eintrag, klicken auf <span class="k">…</span>, dann auf
-            <span class="k">Beibehalten</span>. Fragt Edge noch einmal nach, klicken Sie auf <span class="k">Mehr anzeigen</span>
-            und dann auf <span class="k">Trotzdem beibehalten</span>.</p>
-          <div class="mock-label">So ähnlich sieht das in Edge aus (vereinfachte Darstellung):</div>
-          <div class="edge">
-            <div class="hd">Downloads</div>
-            <div class="it"><div class="ico">⚠</div>
-              <div>Outlook-winmail-Fix.exe<div class="warn">wird nicht häufig heruntergeladen. Stellen Sie sicher, dass Sie der Datei vertrauen, bevor Sie sie öffnen.</div></div>
-              <div class="dots hl">…<span class="tag">1</span></div></div>
-            <div class="menu"><div>Löschen</div><div class="hl" style="position:relative">Beibehalten<span class="tag">2</span></div><div>Diese Datei als sicher melden</div></div>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="num">2</div>
-      <div>
-        <h2>Öffnen</h2>
-        <p>Öffnen Sie die heruntergeladene Datei mit einem Doppelklick. Windows zeigt dabei möglicherweise einen blauen Hinweis.
-          Das ist bei neuen Programmen normal:</p>
-        <div class="mock-label">So sieht der Hinweis aus (vereinfachte Darstellung):</div>
-        <div class="ss">
-          <h3>Der Computer wurde durch Windows geschützt</h3>
-          <p>Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App verhindert. Die Ausführung dieser App stellt
-            ein potenzielles Risiko für den PC dar.</p>
-          <span class="link hl">Weitere Informationen<span class="tag r">1</span></span>
-          <div class="rows">App: Outlook-winmail-Fix.exe<br>Herausgeber: Unbekannter Herausgeber</div>
-          <div class="btns"><span class="btn hl">Trotzdem ausführen<span class="tag">2</span></span><span class="btn">Nicht ausführen</span></div>
-        </div>
-        <div class="calm">Klicken Sie auf <b>Weitere Informationen</b> und danach auf <b>Trotzdem ausführen</b>.
-          Der Knopf „Trotzdem ausführen“ erscheint erst nach dem ersten Klick.</div>
-        <p style="font-size:14px;color:var(--muted)">Warum warnt Windows? Das Programm ist neu und nicht digital signiert, deshalb kennt
-          Windows es noch nicht. Es setzt nur die Outlook-Einstellung gegen winmail.dat in Ihrem Benutzerkonto und startet Outlook
-          auf Wunsch neu. Fehlt bei Ihnen der Knopf „Trotzdem ausführen“, lässt Ihr PC das nicht zu. Wenden Sie sich dann bitte an Ihre IT-Betreuung.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="num">3</div>
-      <div>
-        <h2>Knopf drücken und Outlook neu starten</h2>
-        <p>Klicken Sie im Programm auf <span class="k">winmail.dat jetzt abschalten</span>. Ist Outlook geöffnet, speichern Sie
-          offene Mails und klicken danach auf <span class="k">Outlook jetzt neu starten</span>.</p>
-        <div class="shots">
-          <figure><img src="img/tool-vorher.png" alt="Programmfenster vor der Änderung"><figcaption>Vorher: gelber Hinweis</figcaption></figure>
-          <figure><img src="img/tool-nachher.png" alt="Programmfenster nach der Änderung"><figcaption>Nachher: grün, eingestellt</figcaption></figure>
-        </div>
-        <div class="calm">Zum Schluss: Schicken Sie zur Kontrolle eine Mail mit PDF-Anhang an einen Empfänger, bei dem bisher
-          winmail.dat ankam.</div>
-        <p style="font-size:14px;color:var(--muted)">Über „Einstellung wieder entfernen“ im Programm lässt sich die Einstellung
-          jederzeit wieder entfernen.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="num">?</div>
-      <div>
-        <h2>Was genau passiert</h2>
-        <p>Das Programm setzt in der Registry Ihres Windows-Benutzers den Wert <span class="k">DisableTNEF = 1</span> unter
-          <span class="k" style="white-space:normal">HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences</span>. Sonst ändert es nichts:
-          keine Dateien, keine Profile, keine Kontakte, keine Netzwerkverbindung. Für IT-Betreuer geht dasselbe auch ohne Programm:</p>
-        <p><span class="k" style="white-space:normal">reg add HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences /v DisableTNEF /t REG_DWORD /d 1 /f</span></p>
-        <p style="font-size:14px;color:var(--muted)">Das Programm wird aus dem <a href="https://github.com/suetti/outlook-winmail-fix">offenen Quellcode</a>
-          automatisch gebaut, die Prüfsumme steht im jeweiligen <a href="https://github.com/suetti/outlook-winmail-fix/releases/latest">Release</a>.
-          Das neue Outlook für Windows wird nicht unterstützt.</p>
-      </div>
-    </div>
-  </main>
-
-  <footer>Bereitgestellt von <a href="https://suetti.it">sütti.it</a> · ohne Gewähr · MIT-Lizenz ·
-    <a href="https://suetti.it/impressum">Impressum</a> · <a href="https://suetti.it/datenschutz">Datenschutz</a></footer>
+  <footer>
+    <span>Bereitgestellt von <a href="https://suetti.it">sütti.it</a>, kostenlos und ohne Gewähr, MIT-Lizenz.</span>
+    <nav><a href="https://suetti.it/impressum">Impressum</a><a href="https://suetti.it/datenschutz">Datenschutz</a></nav>
+  </footer>
 </div>
 <script>
-document.getElementById('dl').addEventListener('click',function(){
-  setTimeout(function(){document.getElementById('started').classList.add('on')},600);
-});
+(function(){
+  var mail=document.getElementById('mail'),btns=mail.querySelectorAll('.switch button'),touched=false;
+  function show(s){mail.dataset.state=s;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s))})}
+  btns.forEach(function(b){b.addEventListener('click',function(){touched=true;show(b.dataset.s)})});
+  setTimeout(function(){if(!touched)show('nachher')},1800);
+
+  document.getElementById('dl').addEventListener('click',function(){
+    setTimeout(function(){document.getElementById('started').classList.add('on')},600);
+  });
+
+  var copy=document.getElementById('copy');
+  copy.addEventListener('click',function(){
+    var t=document.getElementById('cmd').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
+      copy.textContent='Kopiert';setTimeout(function(){copy.textContent='Kopieren'},1800);
+    },function(){
+      var r=document.createRange();r.selectNodeContents(document.getElementById('cmd'));
+      var s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Markiert';
+    });
+  });
+})();
 </script>
 </body>
 </html>
