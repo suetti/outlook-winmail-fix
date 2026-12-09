@@ -5,9 +5,11 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  # Manual run: builds and signs without publishing a release (signing check).
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -25,18 +27,80 @@ jobs:
       - name: Build
         run: dotnet build src/WinmailFix/WinmailFix.csproj -c Release -p:Version=${{ steps.ver.outputs.version }}
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Outlook-winmail-Fix-unsigned
+          path: src/WinmailFix/bin/Release/net48/Outlook-winmail-Fix.exe
+
+  # Signing runs only for release tags and manual runs. The Azure login uses
+  # GitHub OIDC; the federated credential is bound to the "release" environment,
+  # so pull requests and other branches never receive signing rights.
+  sign:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Outlook-winmail-Fix-unsigned
+          path: out
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      # Only the Azure CLI session from the login step is used for signing.
+      - name: Sign with Azure Artifact Signing
+        uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: https://neu.codesigning.azure.net/
+          signing-account-name: suetti-signing
+          certificate-profile-name: suetti-public
+          files: ${{ github.workspace }}\out\Outlook-winmail-Fix.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: Outlook winmail.dat Fix
+          description-url: https://suetti.github.io/outlook-winmail-fix/
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+
+      - name: Verify signature
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature out\Outlook-winmail-Fix.exe
+          Write-Host "Status: $($sig.Status)"
+          Write-Host "Signer: $($sig.SignerCertificate.Subject)"
+          Write-Host "Timestamp: $($sig.TimeStamperCertificate.Subject)"
+          if ($sig.Status -ne 'Valid') { throw "Signature is not valid: $($sig.StatusMessage)" }
+          if (-not $sig.TimeStamperCertificate) { throw 'Signature has no timestamp' }
+
       - name: Checksum
         shell: bash
         run: |
-          cd src/WinmailFix/bin/Release/net48
+          cd out
           sha256sum Outlook-winmail-Fix.exe | tee Outlook-winmail-Fix.exe.sha256
 
       - uses: actions/upload-artifact@v4
         with:
           name: Outlook-winmail-Fix
           path: |
-            src/WinmailFix/bin/Release/net48/Outlook-winmail-Fix.exe
-            src/WinmailFix/bin/Release/net48/Outlook-winmail-Fix.exe.sha256
+            out/Outlook-winmail-Fix.exe
+            out/Outlook-winmail-Fix.exe.sha256
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -44,8 +108,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd src/WinmailFix/bin/Release/net48
+          cd out
           sum=$(cut -d' ' -f1 Outlook-winmail-Fix.exe.sha256)
-          printf 'Built by GitHub Actions from %s.\n\nSHA-256: `%s`\n\nAnleitung: https://suetti.github.io/outlook-winmail-fix/\n' "$GITHUB_SHA" "$sum" > notes.md
+          printf 'Built by GitHub Actions from %s and signed with Azure Artifact Signing.\n\nSHA-256: `%s`\n\nAnleitung: https://suetti.github.io/outlook-winmail-fix/\n' "$GITHUB_SHA" "$sum" > notes.md
           gh release create "$GITHUB_REF_NAME" Outlook-winmail-Fix.exe Outlook-winmail-Fix.exe.sha256 \
             --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-file notes.md
