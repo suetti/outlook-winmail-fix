@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>winmail.dat in Outlook abstellen · kostenloses Programm</title>
+<meta name="description" content="Kommen Ihre PDF-Anhänge als winmail.dat an? Kleines kostenloses Programm, das die Einstellung im klassischen Outlook abschaltet. Ohne Installation, ohne Adminrechte.">
+<meta property="og:title" content="winmail.dat in Outlook abstellen">
+<meta property="og:description" content="Kostenloses Programm: Outlook verschickt Anhänge wieder als normale Dateien statt als winmail.dat.">
+<meta property="og:image" content="https://suetti.github.io/outlook-winmail-fix/img/og.jpg">
+<meta property="og:url" content="https://suetti.github.io/outlook-winmail-fix/">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--gold:#FFBF36;--gold-d:#a9760a;--gold-l:#fff3d6;--ink:#16181d;--ink-2:#3a3d44;--muted:#6b7280;--line:#eceef2;
+  --gruen:#15803d;--gruen-bg:#f0fdf4;--blau:#1d4ed8;--blau-bg:#eff6ff;--blau-bd:#bfdbfe}
+*{box-sizing:border-box}img{max-width:100%}
+body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;margin:0;
+  background:#eef1f7;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:-20% -10% -10% -10%;z-index:-1;
+  background:radial-gradient(60% 50% at 18% 12%,rgba(255,191,54,.22),transparent 60%),
+    radial-gradient(55% 45% at 85% 18%,rgba(110,168,254,.16),transparent 60%),
+    radial-gradient(50% 50% at 60% 95%,rgba(126,231,197,.16),transparent 60%),
+    linear-gradient(160deg,#eef1f7 0%,#f4f1ea 55%,#eaf0f5 100%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-1.5%,-1%,0) scale(1.04)}100%{transform:translate3d(2%,1.5%,0) scale(1.1)}}
+.wrap{max-width:860px;margin:28px auto 56px;background:#fff;border-radius:22px;
+  box-shadow:0 24px 70px -20px rgba(20,30,55,.35),0 4px 14px rgba(20,30,55,.08)}
+.brand{display:flex;align-items:center;padding:16px 32px;border-bottom:1px solid var(--line)}
+.brand img{height:46px;width:auto}.brand span{margin-left:auto;color:var(--muted);font-size:13px}
+.hero{padding:40px 32px 34px;text-align:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:32px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.hero p.lead{font-size:17px;color:var(--ink-2);max-width:600px;margin:0 auto 26px}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--ink);text-decoration:none;
+  font-weight:700;font-size:18px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(169,118,10,.7);
+  transition:transform .15s,box-shadow .15s,background .15s}
+.dl:hover{background:#f5b01e;transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(169,118,10,.75)}
+.dl svg{width:22px;height:22px}
+.meta{margin-top:12px;color:var(--muted);font-size:13px}
+.started{display:none;margin:18px auto 0;max-width:520px;background:var(--gruen-bg);border:1px solid #bbf7d0;color:#166534;
+  border-radius:12px;padding:10px 14px;font-size:14px}
+.started.on{display:block}
+.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.trust div{background:#f7f7f9;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink-2)}
+.trust b{color:var(--gruen)}
+main{padding:10px 32px 8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:28px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.num{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800;font-size:19px}
+.step h2{font-size:20px;margin:6px 0 6px}
+.step p{margin:0 0 10px;color:var(--ink-2)}
+.calm{background:var(--blau-bg);border:1px solid var(--blau-bd);border-radius:12px;padding:12px 16px;font-size:14.5px;color:#1e3a8a;margin:12px 0}
+.k{display:inline-block;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:0 7px;font-weight:600;font-size:.94em;white-space:nowrap}
+/* Schematische Windows-Dialoge (nachgebaut, keine echten Screenshots) */
+.mock-label{font-size:12px;color:var(--muted);margin:14px 0 6px}
+.ss{background:#1f5fa8;color:#fff;border-radius:6px;padding:22px 24px 18px;max-width:520px;font-family:"Segoe UI",sans-serif;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+.ss h3{font-weight:300;font-size:24px;margin:0 0 12px;line-height:1.2}
+.ss p{color:#e8f0fb;font-size:13.5px;margin:0 0 10px}
+.ss .link{text-decoration:underline;font-size:13.5px;position:relative}
+.ss .rows{font-size:13px;color:#e8f0fb;margin:10px 0}
+.ss .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:30px}
+.ss .btn{border:2px solid #fff;padding:5px 18px;font-size:13.5px;position:relative}
+.hl{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.tag{position:absolute;top:-30px;right:-6px;background:var(--gold);color:var(--ink);font-weight:700;font-size:12px;
+  border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.r{top:50%;right:auto;left:calc(100% + 10px);transform:translateY(-50%)}
+.edge{background:#fff;border:1px solid #d9dce3;border-radius:10px;max-width:420px;box-shadow:0 10px 26px -14px rgba(0,0,0,.35);
+  font-family:"Segoe UI",sans-serif;font-size:13.5px;overflow:visible}
+.edge .hd{padding:10px 14px;border-bottom:1px solid #eee;font-weight:600}
+.edge .it{padding:12px 14px;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start}
+.edge .ico{width:26px;height:26px;border-radius:5px;background:#e8ebf1;display:grid;place-items:center;font-size:13px}
+.edge .warn{color:#8a5a00;font-size:12.5px}
+.edge .dots{position:relative;font-weight:700;padding:0 6px;letter-spacing:1px}
+.edge .menu{margin:0 14px 12px auto;width:190px;border:1px solid #e3e5ea;border-radius:8px;padding:4px 0;font-size:13px;position:relative}
+.edge .menu div{padding:5px 12px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.shots figure{margin:0}
+.shots img{border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(20,30,55,.45);display:block}
+.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--gold-d);font-weight:600;font-size:14.5px}
+.help{margin:6px 32px 30px;background:var(--gold-l);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.help .ph{font-size:26px}
+.help p{margin:0;color:var(--ink-2);font-size:15px}
+.help a{color:var(--ink);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 20px 24px}
+footer a,.step p a{color:inherit}
+@media (max-width:640px){
+  .wrap{margin:0;border-radius:0}.brand{padding:12px 18px}.brand img{height:38px}
+  .hero{padding:28px 18px}.hero h1{font-size:25px}main{padding:0 18px}
+  .step{grid-template-columns:34px 1fr;gap:12px}.num{width:34px;height:34px;font-size:16px}
+  .shots{grid-template-columns:1fr}.help{margin:6px 18px 24px}.ss h3{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="img/logo.png" alt="sütti.it"><span>Outlook-Hilfe · kostenlos</span></div>
+
+  <section class="hero">
+    <h1>winmail.dat in Outlook abstellen</h1>
+    <p class="lead">Kommen Ihre PDF-Anhänge bei manchen Empfängern nur als „winmail.dat“ an? Dieses kleine Programm
+      ändert dafür eine Outlook-Einstellung. Nach einem Neustart von Outlook gehen Anhänge wieder als normale Dateien raus.</p>
+    <a class="dl" id="dl" href="https://github.com/suetti/outlook-winmail-fix/releases/latest/download/Outlook-winmail-Fix.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Programm herunterladen
+    </a>
+    <div class="meta">Outlook-winmail-Fix.exe · 350 KB · Windows 10 und 11 · klassisches Outlook (Microsoft 365, 2016 bis 2024)</div>
+    <div class="started" id="started">Sobald der Browser die Datei heruntergeladen hat, finden Sie sie oben rechts unter „Downloads“
+      oder im Ordner <b>Downloads</b>. Weiter geht es mit Schritt 2. Erscheint keine Datei, klicken Sie den Knopf bitte noch einmal.</div>
+    <div class="trust">
+      <div><b>✓</b> keine Installation</div>
+      <div><b>✓</b> keine Administratorrechte nötig</div>
+      <div><b>✓</b> jederzeit wieder zu entfernen</div>
+      <div><b>✓</b> <a href="https://github.com/suetti/outlook-winmail-fix" style="color:inherit">offener Quellcode</a></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Herunterladen</h2>
+        <p>Klicken Sie oben auf <span class="k">Programm herunterladen</span>.</p>
+        <details>
+          <summary>Der Browser meldet „wird nicht häufig heruntergeladen“?</summary>
+          <p style="margin-top:10px">Der Browser kennt das Programm noch nicht, weil es neu ist und bisher selten heruntergeladen wurde.
+            In Microsoft Edge zeigen Sie mit der Maus auf den Eintrag, klicken auf <span class="k">…</span>, dann auf
+            <span class="k">Beibehalten</span>. Fragt Edge noch einmal nach, klicken Sie auf <span class="k">Mehr anzeigen</span>
+            und dann auf <span class="k">Trotzdem beibehalten</span>.</p>
+          <div class="mock-label">So ähnlich sieht das in Edge aus (vereinfachte Darstellung):</div>
+          <div class="edge">
+            <div class="hd">Downloads</div>
+            <div class="it"><div class="ico">⚠</div>
+              <div>Outlook-winmail-Fix.exe<div class="warn">wird nicht häufig heruntergeladen. Stellen Sie sicher, dass Sie der Datei vertrauen, bevor Sie sie öffnen.</div></div>
+              <div class="dots hl">…<span class="tag">1</span></div></div>
+            <div class="menu"><div>Löschen</div><div class="hl" style="position:relative">Beibehalten<span class="tag">2</span></div><div>Diese Datei als sicher melden</div></div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>Öffnen</h2>
+        <p>Öffnen Sie die heruntergeladene Datei mit einem Doppelklick. Windows zeigt dabei möglicherweise einen blauen Hinweis.
+          Das ist bei neuen Programmen normal:</p>
+        <div class="mock-label">So sieht der Hinweis aus (vereinfachte Darstellung):</div>
+        <div class="ss">
+          <h3>Der Computer wurde durch Windows geschützt</h3>
+          <p>Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App verhindert. Die Ausführung dieser App stellt
+            ein potenzielles Risiko für den PC dar.</p>
+          <span class="link hl">Weitere Informationen<span class="tag r">1</span></span>
+          <div class="rows">App: Outlook-winmail-Fix.exe<br>Herausgeber: Unbekannter Herausgeber</div>
+          <div class="btns"><span class="btn hl">Trotzdem ausführen<span class="tag">2</span></span><span class="btn">Nicht ausführen</span></div>
+        </div>
+        <div class="calm">Klicken Sie auf <b>Weitere Informationen</b> und danach auf <b>Trotzdem ausführen</b>.
+          Der Knopf „Trotzdem ausführen“ erscheint erst nach dem ersten Klick.</div>
+        <p style="font-size:14px;color:var(--muted)">Warum warnt Windows? Das Programm ist neu und nicht digital signiert, deshalb kennt
+          Windows es noch nicht. Es setzt nur die Outlook-Einstellung gegen winmail.dat in Ihrem Benutzerkonto und startet Outlook
+          auf Wunsch neu. Fehlt bei Ihnen der Knopf „Trotzdem ausführen“, lässt Ihr PC das nicht zu. Wenden Sie sich dann bitte an Ihre IT-Betreuung.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>Knopf drücken und Outlook neu starten</h2>
+        <p>Klicken Sie im Programm auf <span class="k">winmail.dat jetzt abschalten</span>. Ist Outlook geöffnet, speichern Sie
+          offene Mails und klicken danach auf <span class="k">Outlook jetzt neu starten</span>.</p>
+        <div class="shots">
+          <figure><img src="img/tool-vorher.png" alt="Programmfenster vor der Änderung"><figcaption>Vorher: gelber Hinweis</figcaption></figure>
+          <figure><img src="img/tool-nachher.png" alt="Programmfenster nach der Änderung"><figcaption>Nachher: grün, eingestellt</figcaption></figure>
+        </div>
+        <div class="calm">Zum Schluss: Schicken Sie zur Kontrolle eine Mail mit PDF-Anhang an einen Empfänger, bei dem bisher
+          winmail.dat ankam.</div>
+        <p style="font-size:14px;color:var(--muted)">Über „Einstellung wieder entfernen“ im Programm lässt sich die Einstellung
+          jederzeit wieder entfernen.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">?</div>
+      <div>
+        <h2>Was genau passiert</h2>
+        <p>Das Programm setzt in der Registry Ihres Windows-Benutzers den Wert <span class="k">DisableTNEF = 1</span> unter
+          <span class="k" style="white-space:normal">HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences</span>. Sonst ändert es nichts:
+          keine Dateien, keine Profile, keine Kontakte, keine Netzwerkverbindung. Für IT-Betreuer geht dasselbe auch ohne Programm:</p>
+        <p><span class="k" style="white-space:normal">reg add HKCU\Software\Microsoft\Office\16.0\Outlook\Preferences /v DisableTNEF /t REG_DWORD /d 1 /f</span></p>
+        <p style="font-size:14px;color:var(--muted)">Das Programm wird aus dem <a href="https://github.com/suetti/outlook-winmail-fix">offenen Quellcode</a>
+          automatisch gebaut, die Prüfsumme steht im jeweiligen <a href="https://github.com/suetti/outlook-winmail-fix/releases/latest">Release</a>.
+          Das neue Outlook für Windows wird nicht unterstützt.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>Bereitgestellt von <a href="https://suetti.it">sütti.it</a> · ohne Gewähr · MIT-Lizenz ·
+    <a href="https://suetti.it/impressum">Impressum</a> · <a href="https://suetti.it/datenschutz">Datenschutz</a></footer>
+</div>
+<script>
+document.getElementById('dl').addEventListener('click',function(){
+  setTimeout(function(){document.getElementById('started').classList.add('on')},600);
+});
+</script>
+</body>
+</html>
